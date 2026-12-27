@@ -1,9 +1,12 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
+  <link rel="icon" type="image/png" sizes="32x32" href=favicon.png">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#b91c1c">
   <title>Lịch Âm Dương Việt Nam</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23b91c1c'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='%23fef08a' font-family='sans-serif'%3E%C3%82m%3C/text%3E%3C/svg%3E">
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +42,9 @@
     }
   </script>
   <style>
+    html {
+      font-size: 16.5px;
+    }
     body {
       font-family: 'Inter', sans-serif;
       -webkit-tap-highlight-color: transparent;
@@ -71,30 +77,30 @@
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
   </style>
 </head>
-<body class="bg-stone-200 dark:bg-stone-950 text-stone-800 dark:text-stone-100 min-h-screen flex justify-center items-start md:items-center md:py-6 transition-colors duration-300">
+<body class="bg-cream dark:bg-stone-900 md:bg-stone-200 md:dark:bg-stone-950 text-stone-800 dark:text-stone-100 min-h-screen flex justify-center items-start md:items-center md:py-6 transition-colors duration-300">
 
   <!-- Mobile App Container -->
-  <div id="app" class="w-full max-w-md min-h-screen md:min-h-[820px] md:max-h-[860px] bg-cream dark:bg-stone-900 md:rounded-[2.25rem] md:shadow-2xl md:border md:border-stone-300/60 dark:md:border-stone-800 flex flex-col relative overflow-hidden">
+  <div id="app" class="w-full max-w-full md:max-w-[520px] min-h-screen md:min-h-[820px] md:max-h-[860px] bg-cream dark:bg-stone-900 md:rounded-[2.25rem] md:shadow-2xl md:border md:border-stone-300/60 dark:md:border-stone-800 flex flex-col relative overflow-hidden">
 
     <!-- Top App Bar -->
-    <header class="sticky top-0 z-20 px-5 pt-4 pb-3 bg-cream/90 dark:bg-stone-900/90 glass-card border-b border-stone-200/70 dark:border-stone-800 flex items-center justify-between">
-      <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-vermilion-500 to-vermilion-700 flex items-center justify-center shadow-sm">
+    <header class="sticky top-0 z-20 px-3 pt-3.5 pb-2.5 bg-cream/90 dark:bg-stone-900/90 glass-card border-b border-stone-200/70 dark:border-stone-800 flex items-center justify-between flex-nowrap gap-2">
+      <div class="flex items-center gap-2 min-w-0">
+        <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-vermilion-500 to-vermilion-700 flex items-center justify-center shadow-sm shrink-0">
           <svg class="w-4 h-4 text-gold-100" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
           </svg>
         </div>
-        <div>
-          <h1 class="text-base font-bold leading-tight text-vermilion-700 dark:text-gold-300 tracking-tight">Âm Lịch Việt</h1>
-          <p class="text-[11px] text-stone-500 dark:text-stone-400 font-medium" id="header-subtitle">Múi giờ UTC+7</p>
+        <div class="min-w-0">
+          <h1 class="text-base font-bold leading-tight text-vermilion-700 dark:text-gold-300 tracking-tight whitespace-nowrap">Âm Lịch Việt</h1>
+          <p class="text-[11px] text-stone-500 dark:text-stone-400 font-medium whitespace-nowrap" id="header-subtitle">Múi giờ UTC+7</p>
         </div>
       </div>
 
-      <div class="flex items-center gap-2">
-        <button id="btn-today-jump" class="px-2.5 py-1.5 text-xs font-semibold rounded-full bg-vermilion-50 dark:bg-vermilion-900/40 text-vermilion-600 dark:text-vermilion-100 border border-vermilion-100 dark:border-vermilion-800 active:scale-95 transition">
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-today-jump" class="px-3 py-1.5 text-xs font-semibold rounded-full bg-vermilion-50 dark:bg-vermilion-900/40 text-vermilion-600 dark:text-vermilion-100 border border-vermilion-100 dark:border-vermilion-800 active:scale-95 transition whitespace-nowrap">
           Hôm nay
         </button>
-        <button id="btn-theme-toggle" aria-label="Đổi giao diện sáng tối" class="p-2 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-gold-300 hover:bg-stone-200 dark:hover:bg-stone-700 active:scale-95 transition">
+        <button id="btn-theme-toggle" aria-label="Đổi giao diện sáng tối" class="p-2 rounded-full bg-stone-100 dark:bg-stone-800 text-stone-600 dark:text-gold-300 hover:bg-stone-200 dark:hover:bg-stone-700 active:scale-95 transition shrink-0">
           <!-- Sun Icon -->
           <svg id="icon-sun" class="w-4 h-4 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364-6.364l-.707.707M6.343 17.657l-.707.707m12.728 0l-.707-.707M6.343 6.343l-.707-.707M12 8a4 4 0 100 8 4 4 0 000-8z"/>
@@ -108,52 +114,68 @@
     </header>
 
     <!-- Main Scrollable Content Area -->
-    <main class="flex-1 overflow-y-auto px-4 pt-4 pb-24 space-y-4">
+    <main class="flex-1 overflow-y-auto px-3 pt-3.5 pb-24 space-y-3.5">
 
       <!-- ==================== TAB 1: HÔM NAY ==================== -->
-      <section id="tab-today" class="tab-content space-y-4 animate-fade-in">
+      <section id="tab-today" class="tab-content space-y-3.5 animate-fade-in">
         <!-- Hero Solar/Lunar Card -->
-        <div class="relative rounded-3xl bg-gradient-to-br from-vermilion-600 via-vermilion-700 to-vermilion-900 text-white p-5 shadow-lg overflow-hidden">
+        <div id="hero-day-card" class="relative rounded-3xl bg-gradient-to-br from-vermilion-600 via-vermilion-700 to-vermilion-900 text-white px-3.5 py-4 shadow-lg overflow-hidden touch-pan-y">
           <!-- Subtle traditional pattern overlay -->
-          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border-4 border-gold-300/15"></div>
-          <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full border-4 border-gold-300/10"></div>
+          <div class="absolute -right-8 -top-8 w-36 h-36 rounded-full border-4 border-gold-300/15 pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full border-4 border-gold-300/10 pointer-events-none"></div>
 
-          <div class="relative z-10 flex justify-between items-start">
-            <div>
-              <span id="today-weekday" class="inline-block px-3 py-1 rounded-full bg-white/15 text-gold-100 text-xs font-semibold tracking-wide uppercase">
-                Chủ Nhật
-              </span>
-              <div class="mt-2 flex items-baseline gap-2">
-                <span id="today-solar-day" class="text-6xl font-extrabold tracking-tight leading-none">27</span>
-                <div class="flex flex-col text-sm font-medium text-white/90">
-                  <span id="today-solar-month">Tháng 12</span>
-                  <span id="today-solar-year">Năm 2026</span>
-                </div>
+          <!-- Nút chuyển ngày hôm trước / hôm sau ở sát mép trái & phải -->
+          <button id="btn-prev-day" type="button" aria-label="Ngày hôm trước" title="Ngày hôm trước"
+            class="day-nav-btn pointer-events-auto absolute left-1 top-1/2 -translate-y-1/2 z-20 w-7 h-10 rounded-xl bg-black/25 hover:bg-black/40 active:bg-black/55 active:scale-90 border border-white/25 text-gold-100 flex items-center justify-center backdrop-blur-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button id="btn-next-day" type="button" aria-label="Ngày hôm sau" title="Ngày hôm sau"
+            class="day-nav-btn pointer-events-auto absolute right-1 top-1/2 -translate-y-1/2 z-20 w-7 h-10 rounded-xl bg-black/25 hover:bg-black/40 active:bg-black/55 active:scale-90 border border-white/25 text-gold-100 flex items-center justify-center backdrop-blur-sm transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <div class="relative z-10 px-6">
+            <!-- Hàng 1: Nhãn thứ (full width riêng biệt) -->
+            <div class="w-full">
+              <div id="today-weekday" class="inline-block px-2.5 py-0.5 rounded-full bg-white/15 text-[11px] uppercase tracking-wider font-semibold text-gold-100 whitespace-nowrap">Chủ Nhật</div>
+            </div>
+
+            <!-- Hàng 2: 2 cột ngang hàng (Số ngày Dương lịch trái | Hộp Âm lịch phải) -->
+            <div class="flex items-start justify-between gap-2 mt-2 min-w-0">
+              <div id="today-solar-day" class="text-6xl font-extrabold leading-none tracking-tight text-white shrink-0">27</div>
+
+              <div class="text-center bg-black/20 rounded-2xl px-3 py-1.5 border border-gold-300/25 shrink-0">
+                <div class="text-[10px] uppercase tracking-wider text-gold-300 font-semibold whitespace-nowrap">Âm lịch</div>
+                <div id="today-lunar-day-month" class="text-xl font-bold text-white leading-tight mt-0.5 whitespace-nowrap">19/11</div>
+                <div id="today-lunar-leap" class="text-[10px] text-gold-100 hidden whitespace-nowrap">(Tháng nhuận)</div>
+                <div id="today-lunar-year-name" class="text-[11px] text-gold-100/90 font-medium mt-0.5 whitespace-nowrap">Bính Ngọ</div>
               </div>
             </div>
 
-            <!-- Lunar Date Badge -->
-            <div class="text-right bg-black/20 rounded-2xl px-3.5 py-2.5 border border-gold-300/25">
-              <div class="text-[11px] uppercase tracking-wider text-gold-300 font-semibold">Âm lịch</div>
-              <div id="today-lunar-day-month" class="text-2xl font-bold text-white leading-tight mt-0.5">19/11</div>
-              <div id="today-lunar-leap" class="text-[10px] text-gold-100 hidden">(Tháng nhuận)</div>
-              <div id="today-lunar-year-name" class="text-xs text-gold-100/90 font-medium mt-0.5">Bính Ngọ</div>
+            <!-- Hàng 3: Tháng / Năm Dương lịch (hàng riêng bên dưới, không chạm hộp Âm lịch) -->
+            <div class="mt-2 leading-tight whitespace-nowrap flex items-center gap-1.5">
+              <span id="today-solar-month" class="text-xs font-semibold text-white/95">Tháng 12</span>
+              <span id="today-solar-year" class="text-xs font-medium text-white/80">Năm 2026</span>
             </div>
           </div>
 
           <!-- Can Chi Info Strip -->
-          <div class="relative z-10 mt-5 pt-4 border-t border-white/15 grid grid-cols-3 gap-2 text-center">
-            <div class="bg-white/10 rounded-xl py-2 px-1">
-              <div class="text-[10px] text-white/70 uppercase">Ngày</div>
-              <div id="today-canchi-day" class="text-xs font-bold text-gold-100 mt-0.5">Canh Thìn</div>
+          <div class="relative z-10 mt-4 pt-3.5 border-t border-white/15 grid grid-cols-3 gap-2 text-center">
+            <div class="bg-white/10 rounded-xl py-2 px-1 min-w-0">
+              <div class="text-[10px] text-white/75 uppercase whitespace-nowrap">Ngày</div>
+              <div id="today-canchi-day" class="text-xs font-bold text-gold-100 mt-0.5 whitespace-nowrap">Ất Hợi</div>
             </div>
-            <div class="bg-white/10 rounded-xl py-2 px-1">
-              <div class="text-[10px] text-white/70 uppercase">Tháng</div>
-              <div id="today-canchi-month" class="text-xs font-bold text-gold-100 mt-0.5">Canh Tý</div>
+            <div class="bg-white/10 rounded-xl py-2 px-1 min-w-0">
+              <div class="text-[10px] text-white/75 uppercase whitespace-nowrap">Tháng</div>
+              <div id="today-canchi-month" class="text-xs font-bold text-gold-100 mt-0.5 whitespace-nowrap">Canh Tý</div>
             </div>
-            <div class="bg-white/10 rounded-xl py-2 px-1">
-              <div class="text-[10px] text-white/70 uppercase">Năm</div>
-              <div id="today-canchi-year" class="text-xs font-bold text-gold-100 mt-0.5">Bính Ngọ</div>
+            <div class="bg-white/10 rounded-xl py-2 px-1 min-w-0">
+              <div class="text-[10px] text-white/75 uppercase whitespace-nowrap">Năm</div>
+              <div id="today-canchi-year" class="text-xs font-bold text-gold-100 mt-0.5 whitespace-nowrap">Bính Ngọ</div>
             </div>
           </div>
         </div>
@@ -172,13 +194,13 @@
         </div>
 
         <!-- Auspicious Hours Card (Giờ Hoàng Đạo) -->
-        <div class="rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700/70 p-4 shadow-sm">
-          <div class="flex items-center justify-between mb-3">
-            <h2 class="text-sm font-bold text-stone-800 dark:text-stone-100 flex items-center gap-2">
-              <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+        <div class="rounded-2xl bg-white dark:bg-stone-800/80 border border-stone-200/80 dark:border-stone-700/70 p-3.5 shadow-sm">
+          <div class="flex items-center justify-between gap-2 mb-3">
+            <h2 class="text-sm font-bold text-stone-800 dark:text-stone-100 flex items-center gap-2 whitespace-nowrap">
+              <span class="w-2 h-2 rounded-full bg-gold-500 shrink-0"></span>
               Giờ Hoàng Đạo
             </h2>
-            <span id="today-tiet-khi" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-300">
+            <span id="today-tiet-khi" class="text-[11px] font-medium px-2.5 py-1 rounded-full bg-stone-100 dark:bg-stone-700 text-stone-600 dark:text-stone-300 whitespace-nowrap shrink-0">
               Tiết Đông Chí
             </span>
           </div>
@@ -633,6 +655,7 @@
        ===================================================================== */
     const now = new Date();
     const todaySolar = { day: now.getDate(), month: now.getMonth() + 1, year: now.getFullYear(), weekday: now.getDay() };
+    let activeSolar = { ...todaySolar };
     let viewMonth = todaySolar.month;
     let viewYear = todaySolar.year;
     let selectedSolar = { ...todaySolar };
@@ -674,27 +697,73 @@
 
     // Jump to today
     document.getElementById('btn-today-jump').addEventListener('click', () => {
+      activeSolar = { ...todaySolar };
       viewMonth = todaySolar.month;
       viewYear = todaySolar.year;
       selectedSolar = { ...todaySolar };
-      renderToday();
-      renderCalendar();
-      renderSelectedDetail(selectedSolar.day, selectedSolar.month, selectedSolar.year);
+      renderAll();
       switchTab('tab-today');
     });
 
+    function shiftActiveDay(deltaDays) {
+      const currentDate = new Date(activeSolar.year, activeSolar.month - 1, activeSolar.day);
+      currentDate.setDate(currentDate.getDate() + deltaDays);
+      activeSolar = {
+        day: currentDate.getDate(),
+        month: currentDate.getMonth() + 1,
+        year: currentDate.getFullYear(),
+        weekday: currentDate.getDay()
+      };
+      selectedSolar = { ...activeSolar };
+      viewMonth = activeSolar.month;
+      viewYear = activeSolar.year;
+      renderAll();
+    }
+
+    function renderAll() {
+      renderToday();
+      renderCalendar();
+      renderSelectedDetail(selectedSolar.day, selectedSolar.month, selectedSolar.year);
+    }
+
+    document.getElementById('btn-prev-day').addEventListener('click', () => shiftActiveDay(-1));
+    document.getElementById('btn-next-day').addEventListener('click', () => shiftActiveDay(1));
+
+    // Hỗ trợ vuốt ngang (swipe) trên thẻ ngày đỏ lớn
+    const heroCard = document.getElementById('hero-day-card');
+    let touchStartX = 0;
+    let touchStartY = 0;
+    heroCard.addEventListener('touchstart', (e) => {
+      if (e.target.closest('.day-nav-btn')) return;
+      const t = e.touches[0];
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+    }, { passive: true });
+    heroCard.addEventListener('touchend', (e) => {
+      if (e.target.closest('.day-nav-btn')) return;
+      const t = e.changedTouches[0];
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        shiftActiveDay(dx > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+
     /* --- Render TAB 1: HÔM NAY --- */
     function renderToday() {
-      const lunar = convertSolar2Lunar(todaySolar.day, todaySolar.month, todaySolar.year);
+      const lunar = convertSolar2Lunar(activeSolar.day, activeSolar.month, activeSolar.year);
       const cc = getCanChi(lunar, lunar.jd);
       const hd = getHoangDaoHours(cc.chiDayIndex);
       const tietKhi = getTietKhi(lunar.jd);
-      const holiday = getHolidayName(todaySolar.day, todaySolar.month, lunar.day, lunar.month);
+      const holiday = getHolidayName(activeSolar.day, activeSolar.month, lunar.day, lunar.month);
 
-      document.getElementById('today-weekday').textContent = WEEKDAYS[todaySolar.weekday];
-      document.getElementById('today-solar-day').textContent = String(todaySolar.day).padStart(2, '0');
-      document.getElementById('today-solar-month').textContent = `Tháng ${todaySolar.month}`;
-      document.getElementById('today-solar-year').textContent = `Năm ${todaySolar.year}`;
+      const isToday = activeSolar.day === todaySolar.day && activeSolar.month === todaySolar.month && activeSolar.year === todaySolar.year;
+      document.getElementById('today-weekday').textContent = isToday
+        ? `${WEEKDAYS[activeSolar.weekday]} • Hôm nay`
+        : WEEKDAYS[activeSolar.weekday];
+      document.getElementById('today-solar-day').textContent = String(activeSolar.day).padStart(2, '0');
+      document.getElementById('today-solar-month').textContent = `Tháng ${activeSolar.month}`;
+      document.getElementById('today-solar-year').textContent = `Năm ${activeSolar.year}`;
 
       document.getElementById('today-lunar-day-month').textContent = `${lunar.day}/${lunar.month}`;
       const leapEl = document.getElementById('today-lunar-leap');
@@ -716,9 +785,9 @@
 
       const hdGrid = document.getElementById('today-hoang-dao-grid');
       hdGrid.innerHTML = hd.map(h => `
-        <div class="flex items-center justify-between px-3 py-2 rounded-xl bg-cream dark:bg-stone-900/60 border border-stone-200/60 dark:border-stone-700/60">
-          <span class="text-xs font-bold text-vermilion-600 dark:text-gold-300">Giờ ${h.name}</span>
-          <span class="text-[11px] font-medium text-stone-500 dark:text-stone-400">${h.time}</span>
+        <div class="flex items-center justify-between gap-1 px-2.5 py-2 rounded-xl bg-cream dark:bg-stone-900/60 border border-stone-200/60 dark:border-stone-700/60 min-w-0">
+          <span class="text-xs font-bold text-vermilion-600 dark:text-gold-300 whitespace-nowrap">Giờ ${h.name}</span>
+          <span class="text-[11px] font-medium text-stone-500 dark:text-stone-400 whitespace-nowrap">${h.time}</span>
         </div>
       `).join('');
 
@@ -727,14 +796,14 @@
 
     function renderUpcomingHolidays() {
       const container = document.getElementById('upcoming-holidays-list');
-      const todayJd = jdFromDate(todaySolar.day, todaySolar.month, todaySolar.year);
+      const baseJd = jdFromDate(activeSolar.day, activeSolar.month, activeSolar.year);
       const events = [];
 
       // Check solar holidays for current and next year
-      [todaySolar.year, todaySolar.year + 1].forEach(y => {
+      [activeSolar.year, activeSolar.year + 1].forEach(y => {
         SOLAR_HOLIDAYS.forEach(h => {
           const jd = jdFromDate(h.d, h.m, y);
-          const diff = jd - todayJd;
+          const diff = jd - baseJd;
           if (diff >= 0 && diff <= 240) {
             events.push({ name: h.name, dateStr: `${h.d}/${h.m}/${y} (DL)`, diff, type: 'solar' });
           }
@@ -742,7 +811,7 @@
         LUNAR_HOLIDAYS.forEach(h => {
           const sol = convertLunar2Solar(h.d, h.m, y, 0);
           if (sol) {
-            const diff = sol.jd - todayJd;
+            const diff = sol.jd - baseJd;
             if (diff >= 0 && diff <= 240) {
               events.push({ name: h.name, dateStr: `${h.d}/${h.m} ÂL (${sol.day}/${sol.month}/${sol.year} DL)`, diff, type: 'lunar' });
             }
@@ -765,7 +834,7 @@
             </div>
           </div>
           <span class="text-[11px] font-semibold px-2 py-1 rounded-full ${ev.diff === 0 ? 'bg-vermilion-500 text-white' : 'bg-stone-200/70 dark:bg-stone-700 text-stone-600 dark:text-stone-300'}">
-            ${ev.diff === 0 ? 'Hôm nay' : `Còn ${ev.diff} ngày`}
+            ${ev.diff === 0 ? 'Ngày này' : `Còn ${ev.diff} ngày`}
           </span>
         </div>
       `).join('');
@@ -958,9 +1027,7 @@
     document.getElementById('btn-do-convert').addEventListener('click', doConvert);
 
     // Initialize app
-    renderToday();
-    renderCalendar();
-    renderSelectedDetail(selectedSolar.day, selectedSolar.month, selectedSolar.year);
+    renderAll();
     doConvert();
   </script>
 </body>
